@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>شەوق و وێنە | ھۆنراوەی کوردی و تابلۆ</title>
+    <!-- Google Fonts: elegant for Kurdish + clean sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Noto+Nastaliq+Urdu&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome 6 (free) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #fef4e8;
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        /* main split container: image on one side, text on the other */
+        .split-layout {
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+            background: #fffcf5;
+            border-radius: 56px;
+            box-shadow: 0 30px 55px -20px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0,0,0,0.05);
+            display: flex;
+            flex-wrap: wrap;
+            overflow: hidden;
+            transition: all 0.2s;
+        }
+
+        /* left side: text (poetry) */
+        .poetry-side {
+            flex: 1.2;
+            padding: 2.8rem 2.2rem;
+            background: linear-gradient(135deg, #fffaf2 0%, #fff7ef 100%);
+            direction: rtl;
+            overflow-y: auto;
+            min-height: 550px;
+        }
+
+        /* right side: image container */
+        .image-side {
+            flex: 1;
+            background: #e7d9cc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            background: radial-gradient(circle at 30% 20%, #f3e9df, #f0e3d6);
+        }
+
+        .image-frame {
+            width: 100%;
+            max-width: 460px;
+            border-radius: 48px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -12px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+            background: #fff3e6;
+        }
+
+        .image-frame:hover {
+            transform: scale(1.01);
+        }
+
+        .image-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        /* Kurdish text styling */
+        .kurdish-text {
+            font-family: 'Noto Sans Arabic', 'Noto Nastaliq Urdu', 'Segoe UI', Tahoma, system-ui;
+            font-size: 1.65rem;
+            font-weight: 500;
+            line-height: 1.7;
+            text-align: right;
+            color: #2c2418;
+            letter-spacing: -0.2px;
+        }
+
+        .verse-block {
+            margin-bottom: 2rem;
+            padding: 0.75rem 1rem 0.75rem 0.5rem;
+            border-right: 4px solid #daa06a;
+            border-radius: 24px 8px 24px 8px;
+            background: rgba(255, 245, 230, 0.6);
+            transition: all 0.2s ease;
+        }
+
+        .verse-block:hover {
+            background: rgba(255, 235, 210, 0.85);
+            border-right-color: #b4622a;
+            transform: translateX(4px);
+        }
+
+        .verse-line {
+            margin-bottom: 0.6rem;
+        }
+
+        .ornament {
+            text-align: center;
+            margin: 1.8rem 0;
+            font-size: 1.4rem;
+            color: #c2814a;
+            opacity: 0.7;
+            letter-spacing: 6px;
+        }
+
+        .title-section {
+            text-align: center;
+            margin-bottom: 2.2rem;
+            border-bottom: 2px dashed #e6c394;
+            padding-bottom: 1rem;
+        }
+
+        .title-main {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #9c623f, #d68b4a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.3px;
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+        }
+
+        .title-sub {
+            font-size: 0.85rem;
+            color: #a8754e;
+            font-weight: 400;
+            text-transform: uppercase;
+            margin-top: 6px;
+        }
+
+        .poetic-footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eedbc8;
+            font-size: 0.75rem;
+            color: #b37b4a;
+            font-family: monospace;
+        }
+
+        /* responsive: stack on smaller screens */
+        @media (max-width: 900px) {
+            .split-layout {
+                flex-direction: column-reverse;
+            }
+            .poetry-side {
+                padding: 1.8rem;
+            }
+            .kurdish-text {
+                font-size: 1.4rem;
+            }
+            body {
+                padding: 1rem;
+            }
+            .image-side {
+                padding: 1.5rem;
+            }
+            .title-main {
+                font-size: 1.7rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .kurdish-text {
+                font-size: 1.2rem;
+            }
+            .verse-block {
+                margin-bottom: 1.4rem;
+            }
+        }
+
+        /* custom scrollbar for poetry side */
+        .poetry-side::-webkit-scrollbar {
+            width: 5px;
+        }
+        .poetry-side::-webkit-scrollbar-track {
+            background: #f0e0d0;
+            border-radius: 10px;
+        }
+        .poetry-side::-webkit-scrollbar-thumb {
+            background: #cd976b;
+            border-radius: 10px;
+        }
+
+        .bg-motif {
+            position: fixed;
+            bottom: 15px;
+            left: 15px;
+            font-size: 4rem;
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-motif">
+    <i class="fas fa-feather-alt"></i>
+</div>
+
+<div class="split-layout">
+    <!-- RIGHT SIDE: image (displayed on the right visually) -->
+    <div class="image-side">
+        <div class="image-frame">
+            <img src="https://image2url.com/r2/default/images/1775168876245-4d573f95-1516-4928-8642-0e90297de6cc.jpg" 
+                 alt="Artistic visual complement to Kurdish poetry" 
+                 style="width:100%; height:auto; border-radius: 48px;">
+        </div>
+    </div>
+
+    <!-- LEFT SIDE: Kurdish Sorani poetry (text content) -->
+    <div class="poetry-side">
+        <div class="title-section">
+            <div class="title-main">
+                <i class="fas fa-mug-hot" style="font-size: 1.6rem; margin-left: 8px; color: #cf874f;"></i> 
+                ژیانی من تاڵە 
+                <i class="fas fa-moon" style="font-size: 1.5rem; margin-right: 8px; color: #cf874f;"></i>
+            </div>
+            <div class="title-sub">✨  لە دڵەوە بۆ ڕۆحی وێنە ✨</div>
+        </div>
+
+        <div class="kurdish-text">
+            <!-- Verse 1 -->
+            <div class="verse-block">
+                <div class="verse-line">نان و ماست و پیاڵە بێ دایکی تۆ ژیانی من تاڵە</div>
+            </div>
+
+            <!-- Verse 2 -->
+            <div class="verse-block">
+                <div class="verse-line">ڕێزم کرد چەند وشەیەکی غەریب</div>
+                <div class="verse-line">ئەڵێم خۆشمەوێی کوڕی قەحبەی ٢مەوجە</div>
+            </div>
+
+            <div class="ornament">❀ • ✿ • ❀</div>
+
+            <!-- Verse 3 -->
+            <div class="verse-block">
+                <div class="verse-line">بەدایکت ئەڵێم چایەکم بدەرێ وەک قوزت ڕەشبێ پیاڵەکەش وەک قوزت بۆن ساردیلێبێ</div>
+                <div class="verse-line">من وتم شیرین تۆ تاڵت یامێ کێرم بەو قوزە و بۆ نەتیامێ</div>
+            </div>
+
+            <!-- Verse 4 -->
+            <div class="verse-block">
+                <div class="verse-line">بە خوشکەکەت ئەڵێم قەڵەم و دەفتەر و وەرەقە وەرە سەر ئەم شتە ڕەقە</div>
+            </div>
+
+            <div class="ornament">⚘ • ✤ • ⚘</div>
+
+            <!-- Verse 5 -->
+            <div class="verse-block">
+                <div class="verse-line">دڵ لە گوڵ ناسکتر خوشکت لە دایکت حیزتر</div>
+            </div>
+
+            <!-- Verse 6 -->
+            <div class="verse-block">
+                <div class="verse-line">براڕۆ بۆخۆم و قسەم</div>
+                <div class="verse-line">پیاڵە و ژێر پیاڵە کەوچکەکەی زیوە خۆزگەم بەوەی قوزی خوشکتی دیوەەەە</div>
+            </div>
+
+            <!-- Verse 7 -->
+            <div class="verse-block">
+                <div class="verse-line">کورە بیدە لە تەختە خۆ حیزیش بەبەختە</div>
+            </div>
+
+            <!-- Verse 8 final -->
+            <div class="verse-block">
+                <div class="verse-line">دایکت ئەوەندە گەڕاوە دڕاوە</div>
+            </div>
+        </div>
+
+        <div class="ornament" style="margin-top: 1.5rem;">
+            <i class="fas fa-mug-saucer"></i>  <i class="fas fa-heart" style="color: #c46f3a;"></i>  <i class="fas fa-feather"></i>
+        </div>
+        <div class="poetic-footer">
+            <i class="fas fa-pencil-alt"></i>  وشەکان لە قوڵایی دڵەوە • ھەستی ڕەسەن • تێکەڵ بە وێنە  <i class="fas fa-image"></i>
+            <br>
+            <span style="font-size: 0.7rem;">"بە ڕێزەوە بۆ جوانی ھونەر و زمان"</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // small console greeting
+    console.log("🌸 کوردی سۆرانی و وێنە لە تەنیشت یەک | Kurdish poetry with image side by side");
+    // optional hover effect for image
+    const imgFrame = document.querySelector('.image-frame');
+    if(imgFrame) {
+        imgFrame.addEventListener('mouseenter', () => {
+            imgFrame.style.transition = 'transform 0.25s ease';
+        });
+    }
+</script>
+</body>
+</html>
